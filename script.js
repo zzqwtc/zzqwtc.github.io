@@ -105,11 +105,42 @@ const renderPublications = (items) => {
     .join("");
 };
 
+const resolvePaperLinks = (paper) => {
+  const rawLinks = asArray(paper.links).filter((link) => link && (link.url || link.label));
+  let articleUrl = String(paper.articleUrl || paper.url || "").trim();
+  let pdfUrl = String(paper.pdfUrl || paper.pdf || "").trim();
+  const extraLinks = [];
+
+  for (const link of rawLinks) {
+    const label = String(link.label || "").trim();
+    const url = String(link.url || "").trim();
+    if (!pdfUrl && /^pdf$/i.test(label) && url) {
+      pdfUrl = url;
+      continue;
+    }
+    if (!articleUrl && /^(article|paper|html|doi|url|link)$/i.test(label) && url) {
+      articleUrl = url;
+      continue;
+    }
+    extraLinks.push(link);
+  }
+
+  if (!articleUrl && !pdfUrl && extraLinks.length > 0) {
+    const first = extraLinks.shift();
+    articleUrl = String(first.url || "").trim();
+    pdfUrl = articleUrl;
+  }
+
+  return {
+    articleUrl: articleUrl || pdfUrl || "#",
+    pdfUrl: pdfUrl || articleUrl || "#",
+    extraLinks
+  };
+};
+
 const renderPaper = (paper) => {
-  const links = paper.links || [];
-  const primary = links[0] || { label: "pdf", url: "#" };
-  const pdfUrl = primary.url || "#";
-  const extra = links.slice(1).map(linkHtml).join('<span>|</span>');
+  const { articleUrl, pdfUrl, extraLinks } = resolvePaperLinks(paper);
+  const extra = extraLinks.map(linkHtml).join('<span>|</span>');
 
   return `
     <li class="paper-item">
@@ -118,7 +149,7 @@ const renderPaper = (paper) => {
         <span>pdf</span>
       </a>
       <span class="paper-body">
-        <a class="paper-title" href="${escapeHtml(pdfUrl)}">${escapeHtml(paper.title)}</a>
+        <a class="paper-title" href="${escapeHtml(articleUrl)}">${escapeHtml(paper.title)}</a>
         <br />
         <span class="paper-authors">${escapeHtml(paper.authors)}</span>
         <br />

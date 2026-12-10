@@ -117,11 +117,20 @@ content:
       - name: year
         label: Year
         type: string
+      - name: articleUrl
+        label: Article URL
+        type: string
+        description: "文章页面链接（点击文章标题跳转，如 IEEE abstract/document 页面）"
+      - name: pdfUrl
+        label: PDF URL
+        type: string
+        description: "PDF 界面链接（点击左侧 pdf 图标跳转，如 IEEE stamp 页面）"
       - name: thumbnail
         label: Thumbnail
         type: image
       - name: links
-        label: Links
+        label: Extra Links
+        description: "可选附加链接（如 code、slides 等，显示在期刊信息下方）"
         type: object
         list:
           collapsible:
