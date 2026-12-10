@@ -1,143 +1,225 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-radius="soft" data-buttons="solid" data-motion>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ziqian Zhang: Wireless Sensing &amp; Edge Intelligence at USTC</title>
     <meta
       name="description"
-      content="Academic homepage of Ziqian Zhang (张子谦) — Ph.D. student at USTC researching wireless/radar sensing, edge intelligence, and AI for healthcare."
+      content="Academic homepage of Ziqian Zhang (张子谦), Ph.D. researcher at the University of Science and Technology of China working on radar sensing and edge intelligence."
     />
-    <title>Ziqian Zhang - Academic Homepage</title>
+    <meta property="og:title" content="Ziqian Zhang — Wireless Sensing &amp; Edge Intelligence" />
+    <meta
+      property="og:description"
+      content="Research publications, news, and academic biography of Ziqian Zhang at USTC."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/profile-photo.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23111111'/%3E%3Ctext x='12' y='16.5' text-anchor='middle' font-family='Georgia,serif' font-size='14' fill='%23ffffff'%3EZ%3C/text%3E%3C/svg%3E"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap"
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
-      media="print"
-      onload="this.media='all'"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.classList.add("m-enter");
+      setTimeout(() => document.documentElement.classList.add("m-enter-done"), 700);
+    </script>
   </head>
   <body>
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a class="topbar-brand" href="#home" id="topbar-name">Ziqian Zhang</a>
-        <nav class="topbar-nav" aria-label="Primary navigation">
-          <a href="#about" data-nav="about">About</a>
+    <header class="nav">
+      <div class="wrap nav__bar">
+        <a class="skip-link" href="#top">Skip to content</a>
+        <a class="nav__logo" href="#top">
+          <span class="mark" aria-hidden="true"></span>
+          <span id="topbar-name">Ziqian Zhang</span>
+        </a>
+        <nav class="nav__links" aria-label="Section navigation">
+          <a href="#top" data-nav="about">About</a>
           <a href="#news" data-nav="news">News</a>
           <a href="#tutorials" data-nav="tutorials" hidden>Tutorials</a>
           <a href="#publications" data-nav="publications">Publications</a>
-          <a href="#services" data-nav="services">Services</a>
           <a href="#education" data-nav="education">Education</a>
+          <a href="#services" data-nav="services">Service</a>
         </nav>
+        <div class="nav__end">
+          <a
+            class="btn btn--primary btn--sm"
+            id="nav-scholar-btn"
+            href="https://scholar.google.com/citations?user=E6y--gkAAAAJ"
+          >
+            <span>Google Scholar</span>
+            <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5" />
+            </svg>
+          </a>
+        </div>
       </div>
     </header>
 
-    <main class="page">
-      <section class="profile-header" id="home" aria-label="Profile summary">
-        <div class="profile-photo">
-          <img
-            id="profile-photo"
-            src="assets/profile-photo.jpg"
-            alt="Portrait"
-            width="184"
-            height="216"
-          />
+    <main id="top">
+      <section class="hero ground-base" id="about" data-enter aria-labelledby="profile-name">
+        <div class="wrap">
+          <div class="grid hero-split">
+            <div class="hero-copy span-8">
+              <h1 id="profile-name">Ziqian Zhang</h1>
+              <div class="hero-affil">
+                <p class="hero-role-dept">
+                  <span id="profile-role">Ph.D. Student</span>
+                  <span class="dot-sep" aria-hidden="true">&middot;</span>
+                  <span id="profile-department">School of Cyber Science and Technology</span>
+                </p>
+                <p class="hero-univ" id="profile-university">
+                  University of Science and Technology of China (USTC)
+                </p>
+              </div>
+
+              <div class="about-prose measure" id="about-content"></div>
+
+              <div class="btn-row" id="profile-links"></div>
+
+              <dl class="hero-facts">
+                <div id="profile-location-wrap">
+                  <dt>Location</dt>
+                  <dd id="profile-location">Hefei, China</dd>
+                </div>
+                <div id="profile-email-wrap">
+                  <dt>Contact</dt>
+                  <dd>
+                    <button
+                      type="button"
+                      class="copy-email"
+                      id="copy-email-btn"
+                      aria-label="Copy email address"
+                    >
+                      <span class="mono" id="profile-email">zzqwtc [at] mail.ustc.edu.cn</span>
+                      <span class="copy-email__state" id="copy-email-state" aria-live="polite">Copy</span>
+                    </button>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Selected papers</dt>
+                  <dd class="mono" id="hero-pub-count">5 peer-reviewed</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="hero-media span-4">
+              <div class="frame frame--photo hero-portrait">
+                <img
+                  id="profile-photo"
+                  src="assets/profile-photo.jpg"
+                  alt="Portrait of Ziqian Zhang"
+                  width="360"
+                  height="432"
+                />
+              </div>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div class="profile-info">
-          <h1 id="profile-name">Ziqian Zhang</h1>
-          <p class="profile-role" id="profile-role"></p>
-          <p class="profile-affil" id="profile-department"></p>
-          <p class="profile-affil" id="profile-university"></p>
+      <section class="section ground-surface" id="news" aria-labelledby="news-title">
+        <div class="wrap">
+          <div class="editorial-split">
+            <div class="rail-head">
+              <h2 id="news-title">News</h2>
+            </div>
+            <div>
+              <ul class="rows news-list" id="news-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <div class="profile-meta">
-            <span class="meta-item" id="profile-location-wrap">
-              <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
-                <path
-                  fill="currentColor"
-                  d="M10 2a6 6 0 0 0-6 6c0 4.25 6 10 6 10s6-5.75 6-10a6 6 0 0 0-6-6Zm0 8.2A2.2 2.2 0 1 1 10 5.8a2.2 2.2 0 0 1 0 4.4Z"
-                />
-              </svg>
-              <span id="profile-location"></span>
-            </span>
-            <span class="meta-item" id="profile-email-wrap">
-              <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
-                <path
-                  fill="currentColor"
-                  d="M2.5 5.5A1.5 1.5 0 0 1 4 4h12a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 16 16H4a1.5 1.5 0 0 1-1.5-1.5v-9Zm1.9-.2L10 9.2l5.6-3.9H4.4Zm11.6 1.4-5.57 3.88a.75.75 0 0 1-.86 0L4 6.7v7.8h12V6.7Z"
-                />
-              </svg>
-              <code class="email" id="profile-email"></code>
-            </span>
+      <section class="section ground-base" id="tutorials" aria-labelledby="tutorials-title" hidden>
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="tutorials-title">Tutorials</h2>
+          </div>
+          <div id="tutorial-list"></div>
+        </div>
+      </section>
+
+      <section class="section ground-base" id="publications" aria-labelledby="publications-title">
+        <div class="wrap">
+          <div class="section-head section-head--split">
+            <div>
+              <h2 id="publications-title">Selected publications</h2>
+              <p class="section-sub">
+                Full citation index on
+                <a
+                  class="link"
+                  href="https://scholar.google.com/citations?user=E6y--gkAAAAJ"
+                  id="scholar-link"
+                  >Google Scholar</a
+                >
+              </p>
+            </div>
+            <div class="pub-filters" id="pub-filters" role="tablist" aria-label="Filter publications"></div>
+          </div>
+          <div id="publication-list"></div>
+        </div>
+      </section>
+
+      <section class="section ground-surface" id="credentials" aria-label="Academic background">
+        <div class="wrap credentials-stack">
+          <div class="editorial-split credential-block" id="education">
+            <div class="rail-head">
+              <h2 id="education-title">Education</h2>
+            </div>
+            <div>
+              <div class="rows" id="education-list"></div>
+            </div>
           </div>
 
-          <div class="profile-links" id="profile-links"></div>
+          <div class="editorial-split credential-block" id="services">
+            <div class="rail-head">
+              <h2 id="services-title">Professional service</h2>
+            </div>
+            <div>
+              <ul class="rows" id="service-list"></ul>
+            </div>
+          </div>
+
+          <div class="editorial-split credential-block" id="links">
+            <div class="rail-head">
+              <h2 id="links-title">Affiliated lab</h2>
+            </div>
+            <div>
+              <div class="lab-links" id="useful-links"></div>
+            </div>
+          </div>
         </div>
       </section>
+    </main>
 
-      <section class="section about" id="about" aria-labelledby="about-title">
-        <div class="section-head">
-          <h2 id="about-title">About Me</h2>
-        </div>
-        <div class="about-content" id="about-content"></div>
-      </section>
-
-      <section class="section news" id="news" aria-labelledby="news-title">
-        <div class="section-head">
-          <h2 id="news-title">News</h2>
-        </div>
-        <ul class="news-list" id="news-list"></ul>
-      </section>
-
-      <section class="section tutorials" id="tutorials" aria-labelledby="tutorials-title" hidden>
-        <div class="section-head">
-          <h2 id="tutorials-title">Tutorials</h2>
-        </div>
-        <div id="tutorial-list"></div>
-      </section>
-
-      <section class="section publications" id="publications" aria-labelledby="publications-title">
-        <div class="section-head section-head-pubs">
-          <div>
-            <h2 id="publications-title">Selected Publications</h2>
-            <p class="note">
-              Complete publication list on
-              <a href="https://scholar.google.com/citations?user=E6y--gkAAAAJ" id="scholar-link">Google Scholar</a>.
+    <footer class="closing ground-inverse" id="last-updated">
+      <div class="wrap">
+        <div class="closing__top">
+          <div class="closing__brand">
+            <p class="closing__name" id="footer-title">Ziqian Zhang</p>
+            <p class="closing__affil" id="footer-affil">
+              School of Cyber Science and Technology, University of Science and Technology of China
             </p>
           </div>
-          <div class="pub-filters" id="pub-filters" role="tablist" aria-label="Filter publications"></div>
+          <div class="closing__links" id="footer-links"></div>
         </div>
-        <div id="publication-list"></div>
-      </section>
-
-      <section class="section services" id="services" aria-labelledby="services-title">
-        <div class="section-head">
-          <h2 id="services-title">Professional Services</h2>
+        <div class="closing__legal">
+          <span>&copy; 2026 <span id="footer-owner">Ziqian Zhang</span></span>
+          <span>Hefei, China</span>
+          <span>Updated December 2026</span>
         </div>
-        <ul class="clean-list" id="service-list"></ul>
-      </section>
+      </div>
+    </footer>
 
-      <section class="section education" id="education" aria-labelledby="education-title">
-        <div class="section-head">
-          <h2 id="education-title">Education</h2>
-        </div>
-        <div class="edu-list" id="education-list"></div>
-      </section>
-
-      <section class="section links" id="links" aria-labelledby="links-title">
-        <div class="section-head">
-          <h2 id="links-title">Affiliated Lab &amp; Links</h2>
-        </div>
-        <div class="useful-links" id="useful-links"></div>
-      </section>
-
-      <footer class="footer" id="last-updated">
-        <span>&copy; <span id="footer-owner">Ziqian Zhang</span></span>
-        <span class="footer-sep">&middot;</span>
-        <span>Last updated: Dec. 2026</span>
-      </footer>
-    </main>
     <script src="script.js"></script>
   </body>
 </html>

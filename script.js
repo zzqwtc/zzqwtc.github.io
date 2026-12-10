@@ -6,9 +6,6 @@ const escapeHtml = (value) =>
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 
-const linkHtml = (link) =>
-  `<a href="${escapeHtml(link.url || "#")}">${escapeHtml(link.label || "link")}</a>`;
-
 const assetPath = (value, fallback = "") => {
   const path = String(value || fallback || "").trim();
   if (!path) return "";
@@ -40,30 +37,13 @@ const getJson = async (path, fallback) => {
 
 const byId = (id) => document.getElementById(id);
 
+const ARROW_SVG = `<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5"/></svg>`;
+
 const setSectionVisible = (sectionId, visible) => {
   const section = byId(sectionId);
   if (section) section.hidden = !visible;
   const navItem = document.querySelector(`[data-nav="${sectionId}"]`);
   if (navItem) navItem.hidden = !visible;
-};
-
-const ICONS = {
-  scholar: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm0 14.2-7-3.82v3.72c0 2.38 3.13 4.4 7 4.4s7-2.02 7-4.4v-3.72l-7 3.82Z"/></svg>`,
-  github: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>`,
-  orcid: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM8.4 16.7H6.9V9.5h1.5v7.2ZM7.65 8.4a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9Zm9.2 4.7c0 2.3-1.62 3.6-4.18 3.6h-2.5V9.5h2.65c2.44 0 4.03 1.27 4.03 3.6Zm-1.55 0c0-1.45-.97-2.3-2.55-2.3h-1.08v4.6h1.02c1.63 0 2.61-.83 2.61-2.3Z"/></svg>`,
-  cv: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>`,
-  pdf: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h2"/></svg>`,
-  article: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>`,
-  link: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`
-};
-
-const getProfileIcon = (label) => {
-  const text = String(label || "").toLowerCase();
-  if (text.includes("scholar")) return ICONS.scholar;
-  if (text.includes("github")) return ICONS.github;
-  if (text.includes("orcid")) return ICONS.orcid;
-  if (text.includes("cv") || text.includes("resume")) return ICONS.cv;
-  return ICONS.link;
 };
 
 let ownerEnglishName = "Ziqian Zhang";
@@ -80,16 +60,54 @@ const parseDisplayName = (rawName) => {
   return { english: full || "Academic", chinese: "" };
 };
 
-const renderProfile = (profile) => {
+const normalizeRealEmail = (rawEmail) =>
+  String(rawEmail || "")
+    .trim()
+    .replace(/\s*\[\s*at\s*\]\s*/gi, "@")
+    .replace(/\s+at\s+/gi, "@")
+    .replace(/\s*\[\s*dot\s*\]\s*/gi, ".");
+
+const initEmailCopy = (rawEmail) => {
+  const btn = byId("copy-email-btn");
+  const state = byId("copy-email-state");
+  if (!btn || !state) return;
+
+  const cleanEmail = normalizeRealEmail(rawEmail);
+  let timer = null;
+
+  btn.onclick = async () => {
+    if (!cleanEmail) return;
+    try {
+      await navigator.clipboard.writeText(cleanEmail);
+      btn.classList.add("is-copied");
+      state.textContent = "Copied \u2713";
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        btn.classList.remove("is-copied");
+        state.textContent = "Copy";
+      }, 1800);
+    } catch {
+      window.location.href = `mailto:${cleanEmail}`;
+    }
+  };
+};
+
+const renderProfile = (profile, usefulLinks) => {
   const { english, chinese } = parseDisplayName(profile.name);
   ownerEnglishName = english || "Ziqian Zhang";
 
-  document.title = `${english} - Academic Homepage`;
+  document.title = `${english}: Wireless Sensing & Edge Intelligence`;
   byId("topbar-name").textContent = english;
+  byId("footer-title").textContent = english;
   byId("footer-owner").textContent = english;
 
+  const affilParts = [profile.department, profile.university].filter(Boolean);
+  if (affilParts.length) {
+    byId("footer-affil").textContent = affilParts.join(", ");
+  }
+
   byId("profile-name").innerHTML = chinese
-    ? `${escapeHtml(english)}<span class="name-cn">(${escapeHtml(chinese)})</span>`
+    ? `${escapeHtml(english)}<span class="name-cn">${escapeHtml(chinese)}</span>`
     : escapeHtml(english);
 
   byId("profile-role").textContent = profile.role || "";
@@ -100,6 +118,7 @@ const renderProfile = (profile) => {
 
   byId("profile-location-wrap").hidden = !profile.location;
   byId("profile-email-wrap").hidden = !profile.email;
+  initEmailCopy(profile.email);
 
   const photo = byId("profile-photo");
   photo.src = assetPath(profile.photo, "assets/portrait-placeholder.png");
@@ -110,28 +129,55 @@ const renderProfile = (profile) => {
     return url && url !== "#";
   });
 
+  const scholar = activeLinks.find((link) => /scholar/i.test(link.label || ""));
+  if (scholar) {
+    byId("scholar-link").href = scholar.url;
+    byId("nav-scholar-btn").href = scholar.url;
+  }
+
+  // Hero button row: strictly ONE primary button, the rest secondary (design-taste-frontend system.md)
   byId("profile-links").innerHTML = activeLinks
-    .map(
-      (link) =>
-        `<a class="profile-pill" href="${escapeHtml(link.url)}">${getProfileIcon(link.label)}<span>${escapeHtml(link.label)}</span></a>`
-    )
+    .map((link, index) => {
+      if (index === 0) {
+        return `<a class="btn btn--primary" href="${escapeHtml(link.url)}"><span>${escapeHtml(link.label)}</span>${ARROW_SVG}</a>`;
+      }
+      return `<a class="btn btn--secondary" href="${escapeHtml(link.url)}"><span>${escapeHtml(link.label)}</span></a>`;
+    })
     .join("");
 
-  const scholar = activeLinks.find((link) => /scholar/i.test(link.label || ""));
-  if (scholar) byId("scholar-link").href = scholar.url;
+  const footerItems = [
+    ...activeLinks,
+    ...asArray(usefulLinks).filter((l) => l?.url && l.url !== "#")
+  ];
+  byId("footer-links").innerHTML = footerItems
+    .map((link) => `<a href="${escapeHtml(link.url)}">${escapeHtml(link.label)}</a>`)
+    .join("");
 
   const paragraphs = asArray(profile.about).filter((p) => String(p || "").trim());
-  setSectionVisible("about", paragraphs.length > 0);
   byId("about-content").innerHTML = paragraphs
     .map((paragraph) => `<p>${escapeHtml(paragraph.trim())}</p>`)
     .join("");
 };
 
+const VENUE_WITH_ABBR_RE =
+  /\b((?:Proceedings of the ACM on|(?:IEEE|ACM|USENIX)\b)(?:\s+(?:[A-Z][A-Za-z0-9'-]*|on|of|for|in|and|the)|,)+)\s*\(([A-Z][A-Za-z0-9 /'&-]{1,24})\)(?:\.(?=\s*$))?/g;
+
 const formatNewsText = (rawText) => {
   let html = escapeHtml(rawText);
+  html = html.replace(VENUE_WITH_ABBR_RE, (_, venue, abbr) => {
+    const cleanVenue = venue.trim();
+    const pubMatch = cleanVenue.match(/\b(IEEE|ACM|USENIX)\b/i);
+    const prefix = pubMatch ? pubMatch[1].toUpperCase() : "";
+    const cleanAbbr = abbr.trim();
+    const badgeLabel =
+      prefix && !new RegExp(`^${prefix}\\b`, "i").test(cleanAbbr)
+        ? `${prefix} ${cleanAbbr}`
+        : cleanAbbr;
+    return `<span class="news-venue">${cleanVenue}</span> <span class="venue-badge news-badge">${badgeLabel}</span>`;
+  });
   html = html.replace(
-    /\b(IEEE Transactions on [A-Za-z &]+(?:\([A-Z]+\))?|IEEE Internet of Things Journal(?:\s*\(IoTJ\))?|Proceedings of the ACM on [A-Za-z, &]+(?:\s*\([^)]+\))?)/g,
-    '<span class="news-venue">$1</span>'
+    /\s*\(([A-Z][A-Za-z0-9 /'&-]{1,24})\)(?:\.(?=\s*$))?/g,
+    ' <span class="venue-badge news-badge">$1</span>'
   );
   return html;
 };
@@ -141,8 +187,11 @@ const renderNews = (items) => {
   setSectionVisible("news", list.length > 0);
   byId("news-list").innerHTML = list
     .map(
-      (item) =>
-        `<li><time class="news-date">${escapeHtml(item.date)}</time><span>${formatNewsText(item.text)}</span></li>`
+      (item) => `
+        <li class="news-row">
+          <time class="news-date">${escapeHtml(item.date)}</time>
+          <span class="news-text">${formatNewsText(item.text)}</span>
+        </li>`
     )
     .join("");
 };
@@ -154,14 +203,14 @@ const renderTutorials = (items) => {
     .map(
       (item) => `
         <div class="tutorial-item">
-          <img src="${escapeHtml(assetPath(item.thumbnail, "assets/research-visual.png"))}" alt="Tutorial thumbnail" width="160" height="104" />
+          <img src="${escapeHtml(assetPath(item.thumbnail, "assets/research-visual.png"))}" alt="Tutorial preview" width="180" height="114" />
           <div>
-            <p><a class="paper-title" href="${escapeHtml(item.links?.[0]?.url || "#")}">${escapeHtml(item.title)}</a></p>
+            <h3 class="paper-title-row"><a class="paper-title" href="${escapeHtml(item.links?.[0]?.url || "#")}">${escapeHtml(item.title)}</a></h3>
             <p class="paper-venue">${escapeHtml(item.venue)}</p>
             <div class="paper-actions">${asArray(item.links)
               .map(
                 (l) =>
-                  `<a class="paper-btn" href="${escapeHtml(l.url || "#")}">${ICONS.link}<span>${escapeHtml(l.label || "Link")}</span></a>`
+                  `<a class="btn btn--secondary btn--sm paper-btn" href="${escapeHtml(l.url || "#")}"><span>${escapeHtml(l.label || "Link")}</span></a>`
               )
               .join("")}</div>
           </div>
@@ -239,8 +288,6 @@ const resolvePaperLinks = (paper) => {
   return {
     articleUrl: articleUrl || pdfUrl || "#",
     pdfUrl: pdfUrl || articleUrl || "#",
-    hasPdf: Boolean(pdfUrl || articleUrl),
-    hasDistinctArticle: Boolean(articleUrl),
     extraLinks
   };
 };
@@ -252,39 +299,40 @@ const renderPaper = (paper) => {
   const fallbackLabel = badge || paper.category || "Paper";
 
   const thumbInner = thumbPath
-    ? `<img src="${escapeHtml(thumbPath)}" alt="System overview for ${escapeHtml(paper.title)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;paper-thumb-fallback&quot;><strong>${escapeHtml(fallbackLabel)}</strong><span>${escapeHtml(paper.year || "")}</span></div>';" />`
+    ? `<img src="${escapeHtml(thumbPath)}" alt="System schematic for ${escapeHtml(paper.title)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;paper-thumb-fallback&quot;><strong>${escapeHtml(fallbackLabel)}</strong><span>${escapeHtml(paper.year || "")}</span></div>';" />`
     : `<div class="paper-thumb-fallback"><strong>${escapeHtml(fallbackLabel)}</strong><span>${escapeHtml(paper.year || "")}</span></div>`;
 
   const actionButtons = [];
   if (pdfUrl && pdfUrl !== "#") {
     actionButtons.push(
-      `<a class="paper-btn paper-btn-pdf" href="${escapeHtml(pdfUrl)}" aria-label="PDF for ${escapeHtml(paper.title)}">${ICONS.pdf}<span>PDF</span></a>`
+      `<a class="btn btn--primary btn--sm paper-btn" href="${escapeHtml(pdfUrl)}" aria-label="Open PDF for ${escapeHtml(paper.title)}"><span>PDF</span>${ARROW_SVG}</a>`
     );
   }
   if (articleUrl && articleUrl !== "#" && articleUrl !== pdfUrl) {
     actionButtons.push(
-      `<a class="paper-btn" href="${escapeHtml(articleUrl)}" aria-label="Article page for ${escapeHtml(paper.title)}">${ICONS.article}<span>Article</span></a>`
+      `<a class="btn btn--secondary btn--sm paper-btn" href="${escapeHtml(articleUrl)}" aria-label="Open article page for ${escapeHtml(paper.title)}"><span>Article</span></a>`
     );
   }
   for (const link of extraLinks) {
     if (!link?.url) continue;
     actionButtons.push(
-      `<a class="paper-btn" href="${escapeHtml(link.url)}">${ICONS.link}<span>${escapeHtml(link.label || "Link")}</span></a>`
+      `<a class="btn btn--secondary btn--sm paper-btn" href="${escapeHtml(link.url)}"><span>${escapeHtml(link.label || "Link")}</span></a>`
     );
   }
 
   return `
     <li class="paper-card">
-      <a class="paper-thumb" href="${escapeHtml(articleUrl)}" tabindex="-1" aria-hidden="true">
+      <div class="paper-thumb">
         ${thumbInner}
-      </a>
+      </div>
       <div class="paper-body">
-        <a class="paper-title" href="${escapeHtml(articleUrl)}">${escapeHtml(paper.title)}</a>
-        <p class="paper-authors">${formatAuthors(paper.authors)}</p>
         <div class="paper-venue-row">
-          ${badge ? `<span class="venue-badge">${escapeHtml(badge)}</span>` : ""}
-          <span class="paper-venue">${escapeHtml(paper.venue)} <span class="paper-year">(${escapeHtml(paper.year)})</span></span>
+          ${badge ? `<span class="venue-badge">${escapeHtml(badge)}</span>` : ""}<span class="paper-venue">${escapeHtml(paper.venue)}</span> <span class="paper-year">(${escapeHtml(paper.year)})</span>
         </div>
+        <h4 class="paper-title-row">
+          <a class="paper-title" href="${escapeHtml(articleUrl)}">${escapeHtml(paper.title)}</a>
+        </h4>
+        <p class="paper-authors">${formatAuthors(paper.authors)}</p>
         ${actionButtons.length ? `<div class="paper-actions">${actionButtons.join("")}</div>` : ""}
       </div>
     </li>`;
@@ -337,7 +385,7 @@ const renderPublicationFilters = () => {
   filterWrap.innerHTML = options
     .map(
       (opt) =>
-        `<button type="button" class="filter-btn${opt.key === activePubFilter ? " is-active" : ""}" data-filter="${escapeHtml(opt.key)}">${escapeHtml(opt.label)}</button>`
+        `<button type="button" role="tab" aria-selected="${opt.key === activePubFilter}" class="filter-btn${opt.key === activePubFilter ? " is-active" : ""}" data-filter="${escapeHtml(opt.key)}">${escapeHtml(opt.label)}</button>`
     )
     .join("");
 
@@ -353,6 +401,10 @@ const renderPublicationFilters = () => {
 const renderPublications = (items) => {
   allPublications = asArray(items);
   setSectionVisible("publications", allPublications.length > 0);
+  const pubCountEl = byId("hero-pub-count");
+  if (pubCountEl) {
+    pubCountEl.textContent = `${allPublications.length} peer-reviewed`;
+  }
   activePubFilter = "All";
   renderPublicationFilters();
   renderPublicationGroups();
@@ -362,7 +414,7 @@ const renderServices = (items) => {
   const list = asArray(items);
   setSectionVisible("services", list.length > 0);
   byId("service-list").innerHTML = list
-    .map((item) => `<li>${escapeHtml(item.text || item)}</li>`)
+    .map((item) => `<li class="service-row">${escapeHtml(item.text || item)}</li>`)
     .join("");
 };
 
@@ -372,7 +424,7 @@ const renderEducation = (items) => {
   byId("education-list").innerHTML = list
     .map(
       (item) => `
-        <div class="edu-item">
+        <div class="edu-row">
           <div class="edu-main">
             <strong>${escapeHtml(item.institution)}</strong>
             <span class="edu-degree">${escapeHtml(item.degree)}</span>
@@ -390,9 +442,18 @@ const renderLinks = (items) => {
   byId("useful-links").innerHTML = list
     .map(
       (item) =>
-        `<a class="useful-link-pill" href="${escapeHtml(item.url)}">${ICONS.link}<span>${escapeHtml(item.label || "Link")}</span></a>`
+        `<a class="btn btn--secondary" href="${escapeHtml(item.url)}"><span>${escapeHtml(item.label || "Link")}</span>${ARROW_SVG}</a>`
     )
     .join("");
+};
+
+const triggerHeroEntrance = () => {
+  requestAnimationFrame(() => {
+    document.documentElement.classList.add("m-enter-ready");
+    setTimeout(() => {
+      document.documentElement.classList.add("m-enter-done");
+    }, 1100);
+  });
 };
 
 const main = async () => {
@@ -406,13 +467,22 @@ const main = async () => {
     getJson("content/links.json", [])
   ]);
 
-  renderProfile(profile);
+  renderProfile(profile, links);
   renderNews(news);
   renderTutorials(tutorials);
   renderPublications(publications);
   renderServices(services);
   renderEducation(education);
   renderLinks(links);
+
+  const hasCredentials =
+    asArray(education).length > 0 ||
+    asArray(services).length > 0 ||
+    asArray(links).some((l) => l?.url && l.url !== "#");
+  const credSection = byId("credentials");
+  if (credSection) credSection.hidden = !hasCredentials;
+
+  triggerHeroEntrance();
 };
 
 main();
