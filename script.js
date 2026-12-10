@@ -299,8 +299,12 @@ const renderPaper = (paper) => {
   const fallbackLabel = badge || paper.category || "Paper";
 
   const thumbInner = thumbPath
-    ? `<img src="${escapeHtml(thumbPath)}" alt="System schematic for ${escapeHtml(paper.title)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;paper-thumb-fallback&quot;><strong>${escapeHtml(fallbackLabel)}</strong><span>${escapeHtml(paper.year || "")}</span></div>';" />`
+    ? `<img src="${escapeHtml(thumbPath)}" alt="System schematic for ${escapeHtml(paper.title)}" loading="lazy" onerror="this.parentElement.removeAttribute('data-zoom-src');this.parentElement.removeAttribute('role');this.parentElement.removeAttribute('tabindex');this.parentElement.innerHTML='<div class=&quot;paper-thumb-fallback&quot;><strong>${escapeHtml(fallbackLabel)}</strong><span>${escapeHtml(paper.year || "")}</span></div>';" />`
     : `<div class="paper-thumb-fallback"><strong>${escapeHtml(fallbackLabel)}</strong><span>${escapeHtml(paper.year || "")}</span></div>`;
+
+  const thumbAttrs = thumbPath
+    ? ` data-zoom-src="${escapeHtml(thumbPath)}" data-zoom-title="${escapeHtml(paper.title)}" role="button" tabindex="0" aria-label="Enlarge figure for ${escapeHtml(paper.title)}"`
+    : "";
 
   const actionButtons = [];
   if (pdfUrl && pdfUrl !== "#") {
@@ -322,7 +326,7 @@ const renderPaper = (paper) => {
 
   return `
     <li class="paper-card">
-      <div class="paper-thumb">
+      <div class="paper-thumb"${thumbAttrs}>
         ${thumbInner}
       </div>
       <div class="paper-body">
@@ -447,6 +451,48 @@ const renderLinks = (items) => {
     .join("");
 };
 
+const initFigureLightbox = () => {
+  const dialog = byId("figure-lightbox");
+  const img = byId("lightbox-img");
+  const title = byId("lightbox-title");
+  const closeBtn = byId("lightbox-close");
+  const pubList = byId("publication-list");
+  if (!dialog || !img || !pubList) return;
+
+  const openZoom = (thumb) => {
+    const src = thumb.getAttribute("data-zoom-src");
+    if (!src) return;
+    img.src = src;
+    img.alt = thumb.getAttribute("data-zoom-title") || "Paper figure";
+    if (title) title.textContent = thumb.getAttribute("data-zoom-title") || "";
+    if (typeof dialog.showModal === "function") {
+      dialog.showModal();
+    }
+  };
+
+  pubList.addEventListener("click", (event) => {
+    const thumb = event.target.closest(".paper-thumb[data-zoom-src]");
+    if (thumb) openZoom(thumb);
+  });
+
+  pubList.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const thumb = event.target.closest(".paper-thumb[data-zoom-src]");
+    if (thumb) {
+      event.preventDefault();
+      openZoom(thumb);
+    }
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => dialog.close());
+  }
+
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+};
+
 const triggerHeroEntrance = () => {
   requestAnimationFrame(() => {
     document.documentElement.classList.add("m-enter-ready");
@@ -482,6 +528,7 @@ const main = async () => {
   const credSection = byId("credentials");
   if (credSection) credSection.hidden = !hasCredentials;
 
+  initFigureLightbox();
   triggerHeroEntrance();
 };
 
