@@ -5,9 +5,9 @@
     "authors": "Guixin Xu, Jinbo Chen, Haoyu Wang, Yuqin Yuan, Ganlin Zhang, Ziqian Zhang, Dongheng Zhang, Yang Hu, Qibin Sun, Yan Chen",
     "venue": "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies",
     "year": "2025",
-    "thumbnail": "assets/papers/imwut25-hrv.svg",
     "articleUrl": "https://dl.acm.org/doi/10.1145/3770711",
-    "pdfUrl": "https://dl.acm.org/doi/pdf/10.1145/3770711"
+    "pdfUrl": "https://dl.acm.org/doi/pdf/10.1145/3770711",
+    "thumbnail": "assets/papers/IMWUT25-hrv.png"
   },
   {
     "category": "Journal",
@@ -15,9 +15,9 @@
     "authors": "Jianyang Wang, Yadong Li, Binbin Zhang, Ziqian Zhang, Rui Zhang, Lingna Ding, Yang Hu, Yan Chen",
     "venue": "IEEE Transactions on Mobile Computing",
     "year": "2026",
-    "thumbnail": "assets/papers/tmc26-cabincare.svg",
     "articleUrl": "https://ieeexplore.ieee.org/abstract/document/11810742",
-    "pdfUrl": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11810742"
+    "pdfUrl": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11810742",
+    "thumbnail": "assets/papers/tmc26-carbincare.png"
   },
   {
     "category": "Journal",
@@ -25,9 +25,9 @@
     "authors": "Yaqi Wang, Zhi Lu, Aoxiang Yue, Zhenzhen Cao, Ziqian Zhang, Yang Hu, Yan Chen",
     "venue": "IEEE Internet of Things Journal",
     "year": "2026",
-    "thumbnail": "assets/papers/iotj26-beamformed.svg",
     "articleUrl": "https://ieeexplore.ieee.org/abstract/document/11674223",
-    "pdfUrl": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11674223"
+    "pdfUrl": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11674223",
+    "thumbnail": "assets/papers/iotj26-beamformed.png"
   },
   {
     "category": "Journal",
@@ -35,9 +35,9 @@
     "authors": "Yutong Yuan, Dongheng Zhang, Jianyang Wang, Jinzhong Deng, Ziqian Zhang, Dan Li, Yang Hu, Qibin Sun, Yan Chen",
     "venue": "IEEE Transactions on Mobile Computing",
     "year": "2026",
-    "thumbnail": "assets/papers/tmc26-cardiophone.svg",
     "articleUrl": "https://ieeexplore.ieee.org/abstract/document/11659128",
-    "pdfUrl": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11659128"
+    "pdfUrl": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11659128",
+    "thumbnail": "assets/papers/tmc26-cardiophone.png"
   },
   {
     "category": "Journal",
@@ -45,8 +45,8 @@
     "authors": "Xinmeng Cai, Jinbo Chen, Haoyu Wang, Yuqin Yuan, Guixin Xu, Ziqian Zhang, Dongheng Zhang, Yang Hu, Qibin Sun, Yan Chen",
     "venue": "IEEE Transactions on Mobile Computing",
     "year": "2026",
-    "thumbnail": "assets/papers/tmc26-arrhythmia.svg",
     "articleUrl": "https://ieeexplore.ieee.org/abstract/document/11433080",
-    "pdfUrl": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11433080"
+    "pdfUrl": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11433080",
+    "thumbnail": "assets/papers/tmc26-arrhythmia.png"
   }
 ]
