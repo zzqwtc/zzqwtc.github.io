@@ -17,7 +17,13 @@
     "title": "RF-CabinCare: RF-Based Heartbeat Sensing in Vehicle Cabin Environments",
     "authors": "Jianyang Wang, Yadong Li, Binbin Zhang, Ziqian Zhang, Rui Zhang, Lingna Ding, Yang Hu, Yan Chen",
     "venue": "IEEE Transactions on Mobile Computing",
-    "year": "2026"
+    "year": "2026",
+    "links": [
+      {
+        "label": "pdf",
+        "url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11810742"
+      }
+    ]
   },
   {
     "category": "Journal",
