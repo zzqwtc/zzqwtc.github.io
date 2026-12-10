@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+  <defs>
+    <pattern id="grid5" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e9eff6" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+  <rect width="320" height="200" fill="#f8fafc"/>
+  <rect width="320" height="200" fill="url(#grid5)"/>
+
+  <!-- Left: mmWave Radar Front-End -->
+  <rect x="16" y="44" width="72" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="26" y="62" width="14" height="44" rx="3" fill="#0f3d7a"/>
+  <path d="M 46 72 A 18 20 0 0 1 46 96" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M 55 64 A 28 30 0 0 1 55 104" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  <path d="M 64 57 A 38 38 0 0 1 64 111" fill="none" stroke="#2563eb" stroke-width="1.3" stroke-linecap="round" opacity="0.35"/>
+  <text x="52" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" font-weight="700" fill="#334155">mmWave</text>
+
+  <!-- Center: Diversity-Invariant Contrastive Hypersphere -->
+  <rect x="98" y="44" width="104" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <circle cx="150" cy="90" r="32" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3" stroke-dasharray="3 2.5"/>
+  <!-- Positive Invariant Cluster -->
+  <circle cx="138" cy="80" r="4.2" fill="#0f3d7a"/>
+  <circle cx="147" cy="75" r="4.2" fill="#0f3d7a"/>
+  <circle cx="143" cy="87" r="4.2" fill="#2563eb"/>
+  <!-- Negative / Arrhythmic Cluster Separated -->
+  <circle cx="164" cy="101" r="4.2" fill="#dc2626"/>
+  <circle cx="157" cy="107" r="4.2" fill="#dc2626"/>
+  <path d="M 146 84 L 159 99" stroke="#64748b" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <text x="150" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" font-weight="700" fill="#334155">Contrastive Space</text>
+
+  <!-- Right: Arrhythmia Rhythm Detection -->
+  <rect x="212" y="44" width="92" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <!-- Irregular Arrhythmia Waveform Highlighted -->
+  <rect x="252" y="56" width="24" height="64" rx="4" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+  <path d="M 220 96 L 230 96 L 234 68 L 238 108 L 242 96 L 256 96 L 260 66 L 264 110 L 268 96 L 273 96 L 277 72 L 281 106 L 285 96 L 296 96"
+        fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="258" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" font-weight="700" fill="#334155">Arrhythmia</text>
+</svg>
