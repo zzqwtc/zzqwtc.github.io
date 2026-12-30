@@ -11,6 +11,14 @@
   },
   {
     "category": "Journal",
+    "title": "MoDE: Mixture of Demodulation Experts for Multi-label Arrhythmia Detection with mmWave Radar",
+    "authors": "Ziqian Zhang, Dongheng Zhang, Guixin Xu, Jianyang Wang, Chaowei Guan, Mingyu Liu, Yan Chen",
+    "articleUrl": "https://ieeexplore.ieee.org/document/11868119",
+    "pdfUrl": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11868119",
+    "thumbnail": "assets/papers/jbhi26-mode.png"
+  },
+  {
+    "category": "Journal",
     "title": "RF-CabinCare: RF-Based Heartbeat Sensing in Vehicle Cabin Environments",
     "authors": "Jianyang Wang, Yadong Li, Binbin Zhang, Ziqian Zhang, Rui Zhang, Lingna Ding, Yang Hu, Yan Chen",
     "venue": "IEEE Transactions on Mobile Computing",
